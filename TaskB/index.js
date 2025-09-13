@@ -18,16 +18,7 @@ async function main(userInput) {
   return response.candidates[0].content.parts[0].text;
 }
 
-app.get("/app", async (req, res) => {
-  try {
-    const userInput = req.query.q || "Say hello"; 
-    const ans = await main(userInput);
-    res.send({ answer: ans });
-  } catch (err) {
-    console.error(err);
-    res.status(500).send({ error: "Something went wrong" });
-  }
-});
+
 
 
 app.post("/app", async (req, res) => {
